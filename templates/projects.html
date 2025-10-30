@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+
+{% block title %}Projects - IFC Walls Analysis{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-folder"></i> My Projects</h1>
+    <a href="{{ url_for('create_project') }}" class="btn btn-success">
+        <i class="fas fa-plus"></i> New Project
+    </a>
+</div>
+
+{% if projects %}
+<div class="row">
+    {% for project in projects %}
+    <div class="col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="card-title">{{ project.name }}</h5>
+                    <div class="dropdown">
+                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" 
+                                data-bs-toggle="dropdown">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('view_project', project_id=project.id) }}">
+                                <i class="fas fa-eye"></i> View
+                            </a></li>
+                            <li><a class="dropdown-item" href="{{ url_for('edit_project', project_id=project.id) }}">
+                                <i class="fas fa-edit"></i> Edit
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" 
+                                   onclick="deleteProject({{ project.id }}, '{{ project.name }}')">
+                                <i class="fas fa-trash"></i> Delete
+                            </a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <p class="card-text text-muted">
+                    {{ project.description or 'No description provided' }}
+                </p>
+                
+                <div class="row text-center mb-3">
+                    <div class="col-4">
+                        <div class="border-end">
+                            <strong>{{ project.file_count or 0 }}</strong>
+                            <small class="d-block text-muted">Files</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="border-end">
+                            <strong>{{ project.analysis_count or 0 }}</strong>
+                            <small class="d-block text-muted">Analyses</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <strong>{{ project.export_count or 0 }}</strong>
+                        <small class="d-block text-muted">Exports</small>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <small class="text-muted">
+                        <i class="fas fa-calendar"></i>
+                        Created {{ project.created_at.strftime('%Y-%m-%d') }}
+                    </small>
+                    {% if project.updated_at != project.created_at %}
+                    <br>
+                    <small class="text-muted">
+                        <i class="fas fa-clock"></i>
+                        Updated {{ project.updated_at.strftime('%Y-%m-%d') }}
+                    </small>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="card-footer">
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a href="{{ url_for('view_project', project_id=project.id) }}" 
+                       class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-eye"></i> View
+                    </a>
+                    <a href="{{ url_for('upload_files_page', project_id=project.id) }}" 
+                       class="btn btn-primary btn-sm">
+                        <i class="fas fa-upload"></i> Upload
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<!-- Pagination placeholder (can be implemented later when needed) -->
+{% if projects|length > 20 %}
+<div class="text-center mt-4">
+    <p class="text-muted">Showing {{ projects|length }} projects</p>
+</div>
+{% endif %}
+
+{% else %}
+<!-- Empty state -->
+<div class="text-center py-5">
+    <i class="fas fa-folder-open fa-4x text-muted mb-4"></i>
+    <h3 class="text-muted">No Projects Yet</h3>
+    <p class="lead text-muted mb-4">
+        Create your first project to organize your IFC files and analyses.
+    </p>
+    <a href="{{ url_for('create_project') }}" class="btn btn-primary btn-lg">
+        <i class="fas fa-plus"></i> Create Your First Project
+    </a>
+</div>
+{% endif %}
+
+<!-- Delete confirmation modal -->
+<div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete the project <strong id="deleteProjectName"></strong>?</p>
+                <p class="text-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    This will permanently delete all files, analyses, and exports associated with this project.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteForm" method="POST" style="display: inline;">
+                    <input type="hidden" name="_method" value="DELETE">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Delete Project
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function deleteProject(projectId, projectName) {
+    document.getElementById('deleteProjectName').textContent = projectName;
+    document.getElementById('deleteForm').action = '/projects/' + projectId + '/delete';
+    
+    var modal = new bootstrap.Modal(document.getElementById('deleteModal'));
+    modal.show();
+}
+
+// Add loading states to project action buttons
+$('.card .btn').on('click', function() {
+    var btn = $(this);
+    if (!btn.hasClass('no-loading') && !btn.hasClass('dropdown-toggle')) {
+        var originalHtml = btn.html();
+        btn.html('<i class="fas fa-spinner fa-spin"></i>');
+        btn.prop('disabled', true);
+        
+        setTimeout(function() {
+            btn.html(originalHtml);
+            btn.prop('disabled', false);
+        }, 2000);
+    }
+});
+</script>
+{% endblock %}

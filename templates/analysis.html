@@ -1,0 +1,359 @@
+{% extends "base.html" %}
+
+{% block title %}Analyze IFC File - {{ file.original_filename }}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1><i class="fas fa-search"></i> Analyze IFC File</h1>
+        <p class="text-muted">File: <strong>{{ file.original_filename }}</strong></p>
+    </div>
+    <div>
+        <a href="{{ url_for('project_detail', project_id=file.project_id) }}" class="btn btn-outline-primary">
+            <i class="fas fa-arrow-left"></i> Back to Project
+        </a>
+    </div>
+</div>
+
+<!-- File Information Card -->
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-cube"></i> File Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-5">File Name:</dt>
+                            <dd class="col-sm-7">{{ file.original_filename }}</dd>
+                            
+                            <dt class="col-sm-5">File Size:</dt>
+                            <dd class="col-sm-7">{{ "%.2f"|format(file.file_size / (1024*1024)) }} MB</dd>
+                            
+                            <dt class="col-sm-5">Uploaded:</dt>
+                            <dd class="col-sm-7">{{ file.created_at.strftime('%B %d, %Y at %H:%M') if file.created_at else 'Unknown' }}</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <dl class="row">
+                            <dt class="col-sm-5">IFC Schema:</dt>
+                            <dd class="col-sm-7">
+                                {% if file.ifc_schema %}
+                                    <span class="badge bg-info">{{ file.ifc_schema }}</span>
+                                {% else %}
+                                    <span class="text-muted">Not detected</span>
+                                {% endif %}
+                            </dd>
+                            
+                            <dt class="col-sm-5">Total Entities:</dt>
+                            <dd class="col-sm-7">{{ file.total_entities or 'Unknown' }}</dd>
+                            
+                            <dt class="col-sm-5">Status:</dt>
+                            <dd class="col-sm-7">
+                                {% if file.status == 'processed' %}
+                                    <span class="badge bg-success">Ready for Analysis</span>
+                                {% elif file.status == 'processing' %}
+                                    <span class="badge bg-warning">Processing</span>
+                                {% elif file.status == 'error' %}
+                                    <span class="badge bg-danger">Error</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">Uploaded</span>
+                                {% endif %}
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+                
+                {% if model_info %}
+                <hr>
+                <h6>Model Information</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <dl class="row small">
+                            <dt class="col-sm-5">Project Name:</dt>
+                            <dd class="col-sm-7">{{ model_info.project_name or 'N/A' }}</dd>
+                            
+                            <dt class="col-sm-5">Application:</dt>
+                            <dd class="col-sm-7">{{ model_info.application or 'N/A' }}</dd>
+                        </dl>
+                    </div>
+                    <div class="col-md-6">
+                        <dl class="row small">
+                            <dt class="col-sm-5">Description:</dt>
+                            <dd class="col-sm-7">{{ model_info.project_description or 'N/A' }}</dd>
+                            
+                            <dt class="col-sm-5">Created Date:</dt>
+                            <dd class="col-sm-7">{{ model_info.created_date or 'N/A' }}</dd>
+                        </dl>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h6><i class="fas fa-chart-bar"></i> Building Summary</h6>
+            </div>
+            <div class="card-body">
+                {% if building_summary %}
+                    {% for element_type, count in building_summary.items() %}
+                        {% if count > 0 %}
+                            <div class="d-flex justify-content-between mb-2">
+                                <span class="small">{{ element_type.replace('Ifc', '') }}</span>
+                                <span class="badge bg-primary">{{ count }}</span>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <p class="text-muted small">No building summary available</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analysis Options -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5><i class="fas fa-cogs"></i> Analysis Options</h5>
+    </div>
+    <div class="card-body">
+        <form id="analysisForm">
+            <input type="hidden" name="file_id" value="{{ file.id }}">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">Analysis Type</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="analysis_type" id="comprehensive" value="comprehensive" checked>
+                            <label class="form-check-label" for="comprehensive">
+                                <strong>Comprehensive Analysis</strong>
+                                <br><small class="text-muted">Complete analysis of all building elements, walls, and relationships</small>
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="analysis_type" id="walls_only" value="walls_only">
+                            <label class="form-check-label" for="walls_only">
+                                <strong>Walls Only</strong>
+                                <br><small class="text-muted">Focus specifically on wall elements and their properties</small>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="mb-3">
+                        <label class="form-label">Output Options</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="include_geometry" id="include_geometry" checked>
+                            <label class="form-check-label" for="include_geometry">
+                                Include geometric properties
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="include_materials" id="include_materials" checked>
+                            <label class="form-check-label" for="include_materials">
+                                Include material information
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="include_relationships" id="include_relationships">
+                            <label class="form-check-label" for="include_relationships">
+                                Include element relationships
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-center">
+                <button type="button" class="btn btn-primary btn-lg" id="startAnalysisBtn">
+                    <i class="fas fa-play"></i> Start Analysis
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Existing Analyses -->
+{% if existing_analyses %}
+<div class="card">
+    <div class="card-header">
+        <h5><i class="fas fa-history"></i> Previous Analyses ({{ existing_analyses|length }})</h5>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Results</th>
+                    <th>Processing Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for analysis in existing_analyses %}
+                <tr>
+                    <td>{{ analysis.created_at.strftime('%m/%d/%Y %H:%M') if analysis.created_at else '-' }}</td>
+                    <td>
+                        <span class="badge bg-secondary">{{ analysis.analysis_type.replace('_', ' ').title() }}</span>
+                    </td>
+                    <td>
+                        {% if analysis.results %}
+                            <small class="text-success">
+                                {% set wall_count = analysis.results.walls|length if analysis.results.walls else 0 %}
+                                {{ wall_count }} walls analyzed
+                            </small>
+                        {% else %}
+                            <span class="text-muted">No results</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if analysis.processing_time %}
+                            <span class="badge bg-light text-dark">{{ "%.2f"|format(analysis.processing_time) }}s</span>
+                        {% else %}
+                            -
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            <button type="button" class="btn btn-outline-primary" onclick="viewAnalysis({{ analysis.id }})">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button type="button" class="btn btn-outline-success" onclick="exportAnalysis({{ analysis.id }})">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="card">
+    <div class="card-body text-center text-muted">
+        <i class="fas fa-info-circle fa-2x mb-3"></i>
+        <h5>No Previous Analyses</h5>
+        <p>This file hasn't been analyzed yet. Start your first analysis above.</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Progress Modal -->
+<div class="modal fade" id="analysisModal" tabindex="-1" aria-labelledby="analysisModalLabel">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="analysisModalLabel">
+                    <i class="fas fa-cogs"></i> Running Analysis
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body text-center">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p id="analysisStatus">Initializing analysis...</p>
+                <div class="progress">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#startAnalysisBtn').on('click', function() {
+        const fileId = {{ file.id }};
+        const analysisType = $('input[name="analysis_type"]:checked').val();
+        
+        // Show loading modal
+        $('#analysisModal').modal('show');
+        updateProgress(0, 'Starting analysis...');
+        
+        // Disable the button
+        $(this).prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Running...');
+        
+        // Start the analysis
+        $.ajax({
+            url: `/files/${fileId}/analyze`,
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                analysis_type: analysisType,
+                include_geometry: $('#include_geometry').is(':checked'),
+                include_materials: $('#include_materials').is(':checked'),
+                include_relationships: $('#include_relationships').is(':checked')
+            }),
+            success: function(response) {
+                updateProgress(100, 'Analysis completed!');
+                
+                setTimeout(function() {
+                    $('#analysisModal').modal('hide');
+                    
+                    // Show success message
+                    showAlert('success', 'Analysis completed successfully!');
+                    
+                    // Redirect to analysis results
+                    if (response.analysis_id) {
+                        window.location.href = `/analyses/${response.analysis_id}`;
+                    } else {
+                        // Refresh the page to show new analysis
+                        location.reload();
+                    }
+                }, 1500);
+            },
+            error: function(xhr, status, error) {
+                updateProgress(0, 'Analysis failed');
+                $('#analysisModal').modal('hide');
+                
+                let errorMessage = 'Analysis failed';
+                if (xhr.responseJSON && xhr.responseJSON.error) {
+                    errorMessage = xhr.responseJSON.error;
+                }
+                
+                showAlert('danger', errorMessage);
+                
+                // Re-enable button
+                $('#startAnalysisBtn').prop('disabled', false).html('<i class="fas fa-play"></i> Start Analysis');
+            }
+        });
+    });
+});
+
+function updateProgress(percent, status) {
+    $('#analysisStatus').text(status);
+    $('.progress-bar').css('width', percent + '%');
+}
+
+function showAlert(type, message) {
+    const alert = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `;
+    $('.container-fluid').first().prepend(alert);
+}
+
+function viewAnalysis(analysisId) {
+    window.location.href = `/analyses/${analysisId}`;
+}
+
+function exportAnalysis(analysisId) {
+    window.location.href = `/analyses/${analysisId}/export/json`;
+}
+</script>
+{% endblock %}

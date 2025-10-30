@@ -1,0 +1,880 @@
+[
+  {
+    "global_id": "000000000000000000000000000000",
+    "name": "Shear Wall - West",
+    "description": "Exterior facade element",
+    "wall_type": "BasicWall:Exterior-200mm",
+    "height": 3.95,
+    "width": 0.207,
+    "length": 9.02,
+    "area": 35.63,
+    "volume": 7.375,
+    "material": "Steel",
+    "storey": "First Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Bathroom-723"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000001",
+    "name": "Exterior Wall - Central",
+    "description": null,
+    "wall_type": "BasicWall:Exterior-200mm",
+    "height": 2.59,
+    "width": 0.328,
+    "length": 5.25,
+    "area": 13.6,
+    "volume": 4.461,
+    "material": "Wood",
+    "storey": "Ground Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Storage-623"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000002",
+    "name": "Interior Wall - North",
+    "description": "Load-bearing structural wall",
+    "wall_type": "RetainingWall:Concrete",
+    "height": 3.77,
+    "width": 0.175,
+    "length": 2.91,
+    "area": 10.97,
+    "volume": 1.92,
+    "material": "Steel",
+    "storey": null,
+    "related_openings": [],
+    "related_spaces": [
+      "Bathroom-973",
+      "Corridor-558"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000003",
+    "name": "Exterior Wall - Central",
+    "description": "Fire-rated separation wall",
+    "wall_type": null,
+    "height": 3.16,
+    "width": 0.274,
+    "length": 6.45,
+    "area": 20.38,
+    "volume": 5.584,
+    "material": null,
+    "storey": "Third Floor",
+    "related_openings": [
+      "Opening-735"
+    ],
+    "related_spaces": [
+      "Bathroom-857"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000004",
+    "name": "Exterior Wall - East",
+    "description": "Acoustic barrier wall",
+    "wall_type": "BasicWall:Interior-100mm",
+    "height": 2.51,
+    "width": 0.22,
+    "length": 9.26,
+    "area": 23.24,
+    "volume": 5.113,
+    "material": null,
+    "storey": "Third Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Corridor-799"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000005",
+    "name": "Curtain Wall - East",
+    "description": null,
+    "wall_type": "RetainingWall:Concrete",
+    "height": 3.44,
+    "width": 0.259,
+    "length": 8.56,
+    "area": 29.45,
+    "volume": 7.628,
+    "material": null,
+    "storey": "Ground Floor",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000006",
+    "name": "Curtain Wall - North",
+    "description": "Fire-rated separation wall",
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 3.46,
+    "width": 0.241,
+    "length": 7.84,
+    "area": 27.13,
+    "volume": 6.538,
+    "material": "Concrete",
+    "storey": "Third Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Bathroom-553"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000007",
+    "name": "Partition Wall - South",
+    "description": "Standard partition wall",
+    "wall_type": "CurtainWall:Standard",
+    "height": 2.55,
+    "width": 0.275,
+    "length": 9.19,
+    "area": 23.43,
+    "volume": 6.443,
+    "material": "Brick",
+    "storey": "First Floor",
+    "related_openings": [
+      "Opening-565"
+    ],
+    "related_spaces": [
+      "Room-847"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000008",
+    "name": "Exterior Wall - East",
+    "description": null,
+    "wall_type": "RetainingWall:Concrete",
+    "height": 2.47,
+    "width": 0.141,
+    "length": 8.3,
+    "area": 20.5,
+    "volume": 2.89,
+    "material": "Stone",
+    "storey": "Parking Level 1",
+    "related_openings": [],
+    "related_spaces": [
+      "Storage-587"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000009",
+    "name": "Shear Wall - Central",
+    "description": "Load-bearing structural wall",
+    "wall_type": "RetainingWall:Concrete",
+    "height": 2.41,
+    "width": 0.251,
+    "length": 9.08,
+    "area": 21.88,
+    "volume": 5.492,
+    "material": "Insulation",
+    "storey": null,
+    "related_openings": [],
+    "related_spaces": [
+      "Storage-174",
+      "Storage-975"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000010",
+    "name": "Curtain Wall - North",
+    "description": "Exterior facade element",
+    "wall_type": "BasicWall:Exterior-300mm",
+    "height": 3.7,
+    "width": 0.347,
+    "length": 6.88,
+    "area": 25.46,
+    "volume": 8.835,
+    "material": "Insulation",
+    "storey": "First Floor",
+    "related_openings": [
+      "Opening-976"
+    ],
+    "related_spaces": [
+      "Corridor-046",
+      "Storage-881"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000011",
+    "name": "Shear Wall - Central",
+    "description": null,
+    "wall_type": "BasicWall:Exterior-300mm",
+    "height": 3.21,
+    "width": 0.276,
+    "length": 2.66,
+    "area": 8.54,
+    "volume": 2.357,
+    "material": "Plaster",
+    "storey": "First Floor",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000012",
+    "name": "Shear Wall - East",
+    "description": "Fire-rated separation wall",
+    "wall_type": "BasicWall:Interior-100mm",
+    "height": 3.99,
+    "width": 0.245,
+    "length": 6.79,
+    "area": 27.09,
+    "volume": 6.637,
+    "material": "Plaster",
+    "storey": "Ground Floor",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000013",
+    "name": "Partition Wall - East",
+    "description": "Load-bearing structural wall",
+    "wall_type": "RetainingWall:Concrete",
+    "height": 2.64,
+    "width": 0.168,
+    "length": 7.61,
+    "area": 20.09,
+    "volume": 3.375,
+    "material": "Insulation",
+    "storey": "Basement",
+    "related_openings": [
+      "Opening-130"
+    ],
+    "related_spaces": [
+      "Bathroom-015",
+      "Corridor-855"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000014",
+    "name": "Interior Wall - Central",
+    "description": null,
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 2.83,
+    "width": 0.177,
+    "length": 7.61,
+    "area": 21.54,
+    "volume": 3.813,
+    "material": "Drywall",
+    "storey": "Roof Level",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000015",
+    "name": "Exterior Wall - North",
+    "description": "Standard partition wall",
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 2.43,
+    "width": 0.364,
+    "length": 7.13,
+    "area": 17.33,
+    "volume": 6.308,
+    "material": null,
+    "storey": null,
+    "related_openings": [
+      "Opening-347"
+    ],
+    "related_spaces": [
+      "Corridor-288"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000016",
+    "name": "Partition Wall - West",
+    "description": "Acoustic barrier wall",
+    "wall_type": "BasicWall:Interior-100mm",
+    "height": 3.06,
+    "width": 0.297,
+    "length": 3.33,
+    "area": 10.19,
+    "volume": 3.026,
+    "material": "Concrete",
+    "storey": "Mezzanine",
+    "related_openings": [],
+    "related_spaces": [
+      "Bathroom-318",
+      "Room-809"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000017",
+    "name": "Curtain Wall - West",
+    "description": null,
+    "wall_type": null,
+    "height": 2.86,
+    "width": 0.33,
+    "length": 7.34,
+    "area": 20.99,
+    "volume": 6.927,
+    "material": "Brick",
+    "storey": null,
+    "related_openings": [
+      "Opening-835"
+    ],
+    "related_spaces": [
+      "Storage-259",
+      "Bathroom-822"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000018",
+    "name": "Exterior Wall - North",
+    "description": "Fire-rated separation wall",
+    "wall_type": "BasicWall:Exterior-300mm",
+    "height": 3.41,
+    "width": 0.155,
+    "length": 3.66,
+    "area": 12.48,
+    "volume": 1.934,
+    "material": null,
+    "storey": "First Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Office-887",
+      "Office-174"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000019",
+    "name": "Interior Wall - Central",
+    "description": "Load-bearing structural wall",
+    "wall_type": "CurtainWall:Standard",
+    "height": 2.86,
+    "width": 0.144,
+    "length": 3.35,
+    "area": 9.58,
+    "volume": 1.38,
+    "material": "Glass",
+    "storey": null,
+    "related_openings": [],
+    "related_spaces": [
+      "Corridor-024"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000020",
+    "name": "Exterior Wall - East",
+    "description": "Standard partition wall",
+    "wall_type": null,
+    "height": 3.32,
+    "width": 0.151,
+    "length": 4.7,
+    "area": 15.6,
+    "volume": 2.356,
+    "material": null,
+    "storey": "Mezzanine",
+    "related_openings": [],
+    "related_spaces": [
+      "Storage-422",
+      "Office-205"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000021",
+    "name": "Exterior Wall - West",
+    "description": "Fire-rated separation wall",
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 3.98,
+    "width": 0.242,
+    "length": 9.67,
+    "area": 38.49,
+    "volume": 9.315,
+    "material": "Insulation",
+    "storey": "Ground Floor",
+    "related_openings": [
+      "Opening-956"
+    ],
+    "related_spaces": [
+      "Storage-071",
+      "Office-813"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000022",
+    "name": "Exterior Wall - South",
+    "description": "Acoustic barrier wall",
+    "wall_type": "BasicWall:Interior-100mm",
+    "height": 3.58,
+    "width": 0.364,
+    "length": 8.13,
+    "area": 29.11,
+    "volume": 10.596,
+    "material": "Drywall",
+    "storey": null,
+    "related_openings": [],
+    "related_spaces": [
+      "Office-955",
+      "Bathroom-702"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000023",
+    "name": "Partition Wall - North",
+    "description": "Fire-rated separation wall",
+    "wall_type": "CurtainWall:Standard",
+    "height": 2.97,
+    "width": 0.318,
+    "length": 3.41,
+    "area": 10.13,
+    "volume": 3.221,
+    "material": "Plaster",
+    "storey": "Ground Floor",
+    "related_openings": [
+      "Opening-728"
+    ],
+    "related_spaces": [
+      "Storage-021"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000024",
+    "name": "Shear Wall - Central",
+    "description": "Load-bearing structural wall",
+    "wall_type": "RetainingWall:Concrete",
+    "height": 3.49,
+    "width": 0.312,
+    "length": 9.99,
+    "area": 34.87,
+    "volume": 10.879,
+    "material": null,
+    "storey": "Ground Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Room-029",
+      "Bathroom-173"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000025",
+    "name": "Shear Wall - North",
+    "description": "Fire-rated separation wall",
+    "wall_type": "BasicWall:Interior-100mm",
+    "height": 3.77,
+    "width": 0.327,
+    "length": 1.31,
+    "area": 4.94,
+    "volume": 1.615,
+    "material": "Brick",
+    "storey": "First Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Office-525",
+      "Bathroom-324"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000026",
+    "name": "Exterior Wall - Corner",
+    "description": "Exterior facade element",
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 3.64,
+    "width": 0.329,
+    "length": 1.38,
+    "area": 5.02,
+    "volume": 1.652,
+    "material": "Insulation",
+    "storey": "Roof Level",
+    "related_openings": [],
+    "related_spaces": [
+      "Storage-735",
+      "Office-806"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000027",
+    "name": "Shear Wall - Corner",
+    "description": "Fire-rated separation wall",
+    "wall_type": "BasicWall:Interior-100mm",
+    "height": 2.81,
+    "width": 0.262,
+    "length": 3.28,
+    "area": 9.22,
+    "volume": 2.416,
+    "material": null,
+    "storey": "Third Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Room-748"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000028",
+    "name": "Interior Wall - Corner",
+    "description": "Exterior facade element",
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 2.61,
+    "width": 0.239,
+    "length": 4.76,
+    "area": 12.42,
+    "volume": 2.968,
+    "material": "Stone",
+    "storey": "Second Floor",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000029",
+    "name": "Curtain Wall - North",
+    "description": "Exterior facade element",
+    "wall_type": "CurtainWall:Standard",
+    "height": 3.88,
+    "width": 0.218,
+    "length": 1.17,
+    "area": 4.54,
+    "volume": 0.99,
+    "material": "Aluminum",
+    "storey": "Mezzanine",
+    "related_openings": [
+      "Opening-510"
+    ],
+    "related_spaces": [
+      "Bathroom-556"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000030",
+    "name": "Curtain Wall - East",
+    "description": "Exterior facade element",
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 3.96,
+    "width": 0.115,
+    "length": 4.39,
+    "area": 17.38,
+    "volume": 1.999,
+    "material": "Brick",
+    "storey": "Third Floor",
+    "related_openings": [
+      "Opening-164"
+    ],
+    "related_spaces": [
+      "Bathroom-940",
+      "Storage-996"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000031",
+    "name": "Interior Wall - West",
+    "description": "Acoustic barrier wall",
+    "wall_type": "BasicWall:Interior-100mm",
+    "height": 2.62,
+    "width": 0.134,
+    "length": 3.09,
+    "area": 8.1,
+    "volume": 1.085,
+    "material": null,
+    "storey": "Ground Floor",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000032",
+    "name": "Interior Wall - South",
+    "description": "Load-bearing structural wall",
+    "wall_type": "RetainingWall:Concrete",
+    "height": 2.46,
+    "width": 0.197,
+    "length": 3.97,
+    "area": 9.77,
+    "volume": 1.925,
+    "material": "Aluminum",
+    "storey": "Ground Floor",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000033",
+    "name": "Curtain Wall - South",
+    "description": "Fire-rated separation wall",
+    "wall_type": "CurtainWall:Standard",
+    "height": 3.85,
+    "width": 0.156,
+    "length": 6.87,
+    "area": 26.45,
+    "volume": 4.126,
+    "material": "Insulation",
+    "storey": "Parking Level 1",
+    "related_openings": [],
+    "related_spaces": [
+      "Room-309",
+      "Storage-317"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000034",
+    "name": "Curtain Wall - East",
+    "description": "Load-bearing structural wall",
+    "wall_type": null,
+    "height": 3.81,
+    "width": 0.209,
+    "length": 9.54,
+    "area": 36.35,
+    "volume": 7.597,
+    "material": "Drywall",
+    "storey": "Second Floor",
+    "related_openings": [
+      "Opening-356"
+    ],
+    "related_spaces": [
+      "Room-796",
+      "Office-771"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000035",
+    "name": "Curtain Wall - East",
+    "description": null,
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 2.86,
+    "width": 0.39,
+    "length": 6.1,
+    "area": 17.45,
+    "volume": 6.806,
+    "material": "Drywall",
+    "storey": "First Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Room-099",
+      "Storage-384"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000036",
+    "name": "Partition Wall - North",
+    "description": null,
+    "wall_type": null,
+    "height": 3.87,
+    "width": 0.337,
+    "length": 8.88,
+    "area": 34.37,
+    "volume": 11.583,
+    "material": "Steel",
+    "storey": "Roof Level",
+    "related_openings": [],
+    "related_spaces": [
+      "Bathroom-080"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000037",
+    "name": "Curtain Wall - North",
+    "description": null,
+    "wall_type": "RetainingWall:Concrete",
+    "height": 3.74,
+    "width": 0.255,
+    "length": 6.68,
+    "area": 24.98,
+    "volume": 6.37,
+    "material": "Insulation",
+    "storey": "Parking Level 1",
+    "related_openings": [],
+    "related_spaces": [
+      "Storage-997"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000038",
+    "name": "Shear Wall - West",
+    "description": null,
+    "wall_type": "BasicWall:Exterior-200mm",
+    "height": 3.52,
+    "width": 0.212,
+    "length": 6.47,
+    "area": 22.77,
+    "volume": 4.827,
+    "material": "Glass",
+    "storey": "Mezzanine",
+    "related_openings": [],
+    "related_spaces": [
+      "Storage-986"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000039",
+    "name": "Exterior Wall - East",
+    "description": "Load-bearing structural wall",
+    "wall_type": "RetainingWall:Concrete",
+    "height": 3.3,
+    "width": 0.294,
+    "length": 3.29,
+    "area": 10.86,
+    "volume": 3.193,
+    "material": "Steel",
+    "storey": null,
+    "related_openings": [
+      "Opening-691"
+    ],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000040",
+    "name": "Shear Wall - Central",
+    "description": null,
+    "wall_type": "BasicWall:Exterior-200mm",
+    "height": 3.46,
+    "width": 0.291,
+    "length": 2.86,
+    "area": 9.9,
+    "volume": 2.881,
+    "material": null,
+    "storey": "Parking Level 1",
+    "related_openings": [],
+    "related_spaces": [
+      "Office-061",
+      "Office-635"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000041",
+    "name": "Shear Wall - East",
+    "description": "Load-bearing structural wall",
+    "wall_type": null,
+    "height": 3.02,
+    "width": 0.369,
+    "length": 3.55,
+    "area": 10.72,
+    "volume": 3.956,
+    "material": "Plaster",
+    "storey": "Third Floor",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000042",
+    "name": "Interior Wall - North",
+    "description": null,
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 3.58,
+    "width": 0.303,
+    "length": 9.03,
+    "area": 32.33,
+    "volume": 9.796,
+    "material": "Stone",
+    "storey": "First Floor",
+    "related_openings": [
+      "Opening-518"
+    ],
+    "related_spaces": [
+      "Room-575",
+      "Office-734"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000043",
+    "name": "Interior Wall - East",
+    "description": "Load-bearing structural wall",
+    "wall_type": null,
+    "height": 2.99,
+    "width": 0.31,
+    "length": 1.87,
+    "area": 5.59,
+    "volume": 1.733,
+    "material": "Plaster",
+    "storey": "Roof Level",
+    "related_openings": [],
+    "related_spaces": [
+      "Bathroom-908",
+      "Storage-404"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000044",
+    "name": "Shear Wall - Central",
+    "description": "Standard partition wall",
+    "wall_type": "BasicWall:Interior-150mm",
+    "height": 2.86,
+    "width": 0.167,
+    "length": 6.12,
+    "area": 17.5,
+    "volume": 2.923,
+    "material": "Insulation",
+    "storey": "Basement",
+    "related_openings": [],
+    "related_spaces": [
+      "Bathroom-415"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000045",
+    "name": "Partition Wall - West",
+    "description": "Standard partition wall",
+    "wall_type": "BasicWall:Interior-100mm",
+    "height": 2.52,
+    "width": 0.103,
+    "length": 3.55,
+    "area": 8.95,
+    "volume": 0.922,
+    "material": "Drywall",
+    "storey": "Ground Floor",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000046",
+    "name": "Interior Wall - West",
+    "description": "Exterior facade element",
+    "wall_type": null,
+    "height": 2.77,
+    "width": 0.255,
+    "length": 6.25,
+    "area": 17.31,
+    "volume": 4.414,
+    "material": null,
+    "storey": "First Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Room-864",
+      "Room-139"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000047",
+    "name": "Partition Wall - North",
+    "description": "Acoustic barrier wall",
+    "wall_type": "BasicWall:Exterior-200mm",
+    "height": 3.22,
+    "width": 0.218,
+    "length": 1.37,
+    "area": 4.41,
+    "volume": 0.961,
+    "material": "Concrete",
+    "storey": null,
+    "related_openings": [
+      "Opening-966"
+    ],
+    "related_spaces": [
+      "Bathroom-010"
+    ]
+  },
+  {
+    "global_id": "000000000000000000000000000048",
+    "name": "Curtain Wall - East",
+    "description": "Exterior facade element",
+    "wall_type": "CurtainWall:Standard",
+    "height": 2.71,
+    "width": 0.329,
+    "length": 2.49,
+    "area": 6.75,
+    "volume": 2.221,
+    "material": null,
+    "storey": "First Floor",
+    "related_openings": [],
+    "related_spaces": []
+  },
+  {
+    "global_id": "000000000000000000000000000049",
+    "name": "Interior Wall - East",
+    "description": "Standard partition wall",
+    "wall_type": "CurtainWall:Standard",
+    "height": 3.22,
+    "width": 0.115,
+    "length": 1.4,
+    "area": 4.51,
+    "volume": 0.519,
+    "material": "Steel",
+    "storey": "Ground Floor",
+    "related_openings": [],
+    "related_spaces": [
+      "Office-877",
+      "Bathroom-293"
+    ]
+  }
+]

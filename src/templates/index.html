@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Upload IFC File - IFC Analyzer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-upload"></i> Upload IFC File for Analysis
+                </h4>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('upload_file') }}" method="post" enctype="multipart/form-data" id="upload-form">
+                    <div class="upload-area" id="upload-area" onclick="document.getElementById('file').click()">
+                        <div class="mb-3">
+                            <i class="fas fa-cloud-upload-alt fa-3x text-primary"></i>
+                        </div>
+                        <h5>Click to select or drag & drop your IFC file</h5>
+                        <p class="text-muted">Supported formats: .ifc (max 100MB)</p>
+                        <input type="file" class="d-none" id="file" name="file" accept=".ifc" onchange="updateFileInfo(this.files)">
+                    </div>
+                    
+                    <div id="file-info" class="file-info mt-3"></div>
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg" id="upload-btn" disabled>
+                            <i class="fas fa-chart-bar"></i> Analyze IFC File
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Features Overview -->
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-cube fa-2x text-primary mb-3"></i>
+                        <h5>Wall Analysis</h5>
+                        <p class="text-muted">Extract detailed wall properties including dimensions, materials, and relationships.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-chart-pie fa-2x text-success mb-3"></i>
+                        <h5>Statistics</h5>
+                        <p class="text-muted">Generate comprehensive statistics and material distribution analysis.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-download fa-2x text-info mb-3"></i>
+                        <h5>Export Options</h5>
+                        <p class="text-muted">Export results to CSV, JSON, or comprehensive text reports.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sample Files -->
+        <div class="card mt-5">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="fas fa-info-circle"></i> Supported Analysis Features
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Building Elements</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> Walls (detailed analysis)</li>
+                            <li><i class="fas fa-check text-success"></i> Doors & Windows</li>
+                            <li><i class="fas fa-check text-success"></i> Slabs & Beams</li>
+                            <li><i class="fas fa-check text-success"></i> Columns & Spaces</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Analysis Types</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> Material distribution</li>
+                            <li><i class="fas fa-check text-success"></i> Dimensional statistics</li>
+                            <li><i class="fas fa-check text-success"></i> Building storey analysis</li>
+                            <li><i class="fas fa-check text-success"></i> Element relationships</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Initialize drag and drop
+    initFileUpload('upload-area', 'file');
+    
+    // Update file info and enable/disable submit button
+    function updateFileInfo(files) {
+        const fileInfo = document.getElementById('file-info');
+        const uploadBtn = document.getElementById('upload-btn');
+        
+        if (files.length > 0) {
+            const file = files[0];
+            const fileSize = (file.size / 1024 / 1024).toFixed(1);
+            
+            fileInfo.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="fas fa-file-alt text-primary me-2"></i>
+                    <div>
+                        <strong>${file.name}</strong><br>
+                        <small class="text-muted">Size: ${fileSize}MB</small>
+                    </div>
+                </div>
+            `;
+            
+            uploadBtn.disabled = false;
+            
+            // Warn about large files
+            if (file.size > 50 * 1024 * 1024) {
+                fileInfo.innerHTML += `
+                    <div class="alert alert-warning mt-2 mb-0">
+                        <i class="fas fa-exclamation-triangle"></i> Large file detected. Processing may take longer.
+                    </div>
+                `;
+            }
+        } else {
+            fileInfo.innerHTML = '';
+            uploadBtn.disabled = true;
+        }
+    }
+    
+    // Form submission handler
+    document.getElementById('upload-form').addEventListener('submit', function(e) {
+        const uploadBtn = document.getElementById('upload-btn');
+        uploadBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Uploading...';
+        uploadBtn.disabled = true;
+    });
+</script>
+{% endblock %}

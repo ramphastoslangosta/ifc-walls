@@ -1,0 +1,10 @@
+{
+  "IfcWall": 50,
+  "IfcWindow": 22,
+  "IfcDoor": 9,
+  "IfcSlab": 5,
+  "IfcColumn": 11,
+  "IfcBeam": 12,
+  "IfcSpace": 17,
+  "IfcStair": 1
+}

@@ -1,0 +1,254 @@
+{% extends "base.html" %}
+
+{% block title %}Batch Analysis Results - IFC Analyzer{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2><i class="fas fa-chart-line"></i> Batch Analysis Results</h2>
+        <p class="text-muted">Processed {{ data.successful_count + data.failed_count }} files</p>
+    </div>
+    <div>
+        <a href="{{ url_for('batch_upload') }}" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Process More Files
+        </a>
+    </div>
+</div>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-check-circle fa-2x mb-2"></i>
+                <h3>{{ data.successful_count }}</h3>
+                <p class="mb-0">Successful</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-danger text-white h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-times-circle fa-2x mb-2"></i>
+                <h3>{{ data.failed_count }}</h3>
+                <p class="mb-0">Failed</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-cube fa-2x mb-2"></i>
+                <h3>{{ data.total_walls }}</h3>
+                <p class="mb-0">Total Walls</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-calculator fa-2x mb-2"></i>
+                <h3>{{ "%.1f"|format(data.total_walls / data.successful_count if data.successful_count > 0 else 0) }}</h3>
+                <p class="mb-0">Avg per File</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Processing Summary Report -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-file-alt"></i> Processing Summary</h5>
+    </div>
+    <div class="card-body">
+        <pre class="bg-light p-3" style="white-space: pre-wrap; font-family: 'Courier New', monospace; font-size: 0.9em;">{{ data.summary_report }}</pre>
+    </div>
+</div>
+
+<!-- Individual File Results -->
+<div class="card">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-list"></i> Individual File Results</h5>
+    </div>
+    <div class="card-body">
+        {% if data.results %}
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Status</th>
+                        <th>File Name</th>
+                        <th>Walls</th>
+                        <th>Total Elements</th>
+                        <th>File Size</th>
+                        <th>Schema</th>
+                        <th>Project</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for result in data.results %}
+                    <tr class="{{ 'table-success' if result.success else 'table-danger' }}">
+                        <td>
+                            {% if result.success %}
+                                <span class="badge bg-success"><i class="fas fa-check"></i> Success</span>
+                            {% else %}
+                                <span class="badge bg-danger"><i class="fas fa-times"></i> Failed</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <strong>{{ result.file_name }}</strong>
+                            {% if not result.success %}
+                                <br><small class="text-danger">{{ result.error }}</small>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.success %}
+                                {{ result.wall_count }}
+                                {% if result.walls_with_material > 0 %}
+                                    <br><small class="text-muted">{{ result.walls_with_material }} with materials</small>
+                                {% endif %}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.success %}
+                                {% set total = 0 %}
+                                {% for count in result.building_elements.values() %}
+                                    {% set total = total + count %}
+                                {% endfor %}
+                                {{ total }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.success %}
+                                {{ result.model_info.file_size_mb }}MB
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.success %}
+                                {{ result.model_info.ifc_schema or 'N/A' }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.success %}
+                                {{ (result.model_info.project_name[:20] + '...' if result.model_info.project_name and result.model_info.project_name|length > 20 else result.model_info.project_name) or 'N/A' }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if result.success %}
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="btn btn-outline-primary btn-sm" onclick="viewMaterials('{{ loop.index0 }}')">
+                                        <i class="fas fa-eye"></i> Materials
+                                    </button>
+                                </div>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="text-center py-5">
+            <i class="fas fa-exclamation-circle fa-3x text-muted mb-3"></i>
+            <h5>No results to display</h5>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Materials Modal -->
+<div class="modal fade" id="materialsModal" tabindex="-1" aria-labelledby="materialsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="materialsModalLabel">Material Distribution</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="materialsModalBody">
+                <!-- Materials will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Back to Upload -->
+<div class="text-center mt-4">
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Single Upload
+    </a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Store results data for JavaScript access
+    const resultsData = {{ data.results | tojson }};
+    
+    // View materials function
+    function viewMaterials(index) {
+        const result = resultsData[index];
+        const modal = new bootstrap.Modal(document.getElementById('materialsModal'));
+        const modalBody = document.getElementById('materialsModalBody');
+        
+        // Update modal title
+        document.getElementById('materialsModalLabel').textContent = `Materials - ${result.file_name}`;
+        
+        if (result.materials && Object.keys(result.materials).length > 0) {
+            let materialsHTML = '<div class="row">';
+            const materials = Object.entries(result.materials).sort((a, b) => b[1] - a[1]);
+            
+            materials.forEach(([material, count]) => {
+                const percentage = ((count / result.wall_count) * 100).toFixed(1);
+                materialsHTML += `
+                    <div class="col-md-6 mb-2">
+                        <div class="d-flex justify-content-between align-items-center p-2 bg-light rounded">
+                            <span class="fw-bold">${material}</span>
+                            <span class="badge bg-primary">${count} (${percentage}%)</span>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            materialsHTML += '</div>';
+            modalBody.innerHTML = materialsHTML;
+        } else {
+            modalBody.innerHTML = '<p class="text-muted text-center">No material data available for this file.</p>';
+        }
+        
+        modal.show();
+    }
+    
+    // Add tooltips to truncated project names
+    document.addEventListener('DOMContentLoaded', function() {
+        const cells = document.querySelectorAll('td');
+        cells.forEach(cell => {
+            if (cell.textContent.includes('...')) {
+                // You could add full text as title attribute here if needed
+            }
+        });
+    });
+    
+    // Format the summary report for better readability
+    document.addEventListener('DOMContentLoaded', function() {
+        const pre = document.querySelector('pre');
+        if (pre) {
+            // Add some basic styling improvements
+            pre.style.maxHeight = '400px';
+            pre.style.overflowY = 'auto';
+        }
+    });
+</script>
+{% endblock %}

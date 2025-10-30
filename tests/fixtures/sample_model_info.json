@@ -1,0 +1,9 @@
+{
+  "file_path": "/path/to/sample_test_building.ifc",
+  "project_name": "Sample Test Building",
+  "ifc_schema": "IFC4",
+  "file_size_mb": 64.1,
+  "total_entities": 52049,
+  "created_date": "2024-07-11",
+  "application": "ArchiCAD 25"
+}

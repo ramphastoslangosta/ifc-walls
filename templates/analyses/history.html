@@ -1,0 +1,457 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis History - IFC Walls Analysis{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-history"></i> Analysis History</h1>
+    <div>
+        <button type="button" class="btn btn-outline-primary me-2" onclick="clearFilters()">
+            <i class="fas fa-times"></i> Clear Filters
+        </button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<!-- Filters Section -->
+<div class="card mb-4">
+    <div class="card-header">
+        <h5><i class="fas fa-filter"></i> Filter Analysis Results</h5>
+    </div>
+    <div class="card-body">
+        <form id="filterForm" method="GET" action="{{ url_for('analyses_history') }}">
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <label for="project_id" class="form-label">Project</label>
+                    <select class="form-select" id="project_id" name="project_id">
+                        <option value="">All Projects</option>
+                        {% for project in projects %}
+                            <option value="{{ project.id }}" 
+                                    {{ 'selected' if filters.project_id == project.id else '' }}>
+                                {{ project.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="col-md-3 mb-3">
+                    <label for="type" class="form-label">Analysis Type</label>
+                    <select class="form-select" id="type" name="type">
+                        <option value="">All Types</option>
+                        <option value="comprehensive" {{ 'selected' if filters.analysis_type == 'comprehensive' else '' }}>Comprehensive</option>
+                        <option value="walls_only" {{ 'selected' if filters.analysis_type == 'walls_only' else '' }}>Walls Only</option>
+                        <option value="quick_scan" {{ 'selected' if filters.analysis_type == 'quick_scan' else '' }}>Quick Scan</option>
+                        <option value="detailed" {{ 'selected' if filters.analysis_type == 'detailed' else '' }}>Detailed</option>
+                    </select>
+                </div>
+                
+                <div class="col-md-3 mb-3">
+                    <label for="date_from" class="form-label">From Date</label>
+                    <input type="date" class="form-control" id="date_from" name="date_from" 
+                           value="{{ filters.date_from or '' }}">
+                </div>
+                
+                <div class="col-md-3 mb-3">
+                    <label for="date_to" class="form-label">To Date</label>
+                    <input type="date" class="form-control" id="date_to" name="date_to" 
+                           value="{{ filters.date_to or '' }}">
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-end">
+                <button type="button" class="btn btn-outline-secondary me-2" onclick="resetFilters()">
+                    <i class="fas fa-undo"></i> Reset
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-search"></i> Apply Filters
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Analysis Summary Stats -->
+{% if analyses %}
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body text-center">
+                <h2>{{ analyses|length }}</h2>
+                <p class="mb-0">Total Analyses</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white">
+            <div class="card-body text-center">
+                <h2>{{ analyses|selectattr('analysis_type', 'equalto', 'comprehensive')|list|length }}</h2>
+                <p class="mb-0">Comprehensive</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-info text-white">
+            <div class="card-body text-center">
+                <h2>{{ analyses|selectattr('analysis_type', 'equalto', 'walls_only')|list|length }}</h2>
+                <p class="mb-0">Walls Only</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-white">
+            <div class="card-body text-center">
+                <h2>{{ analyses|groupby('project_id')|list|length }}</h2>
+                <p class="mb-0">Projects</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Analysis Results Table -->
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5><i class="fas fa-chart-line"></i> Analysis Results ({{ analyses|length }})</h5>
+        {% if analyses %}
+        <div class="btn-group" role="group">
+            <button type="button" class="btn btn-sm btn-outline-success" onclick="exportSelected()">
+                <i class="fas fa-download"></i> Export Selected
+            </button>
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="exportAll()">
+                <i class="fas fa-file-export"></i> Export All
+            </button>
+        </div>
+        {% endif %}
+    </div>
+    
+    {% if analyses %}
+    <div class="table-responsive">
+        <table class="table table-hover mb-0" id="analysesTable">
+            <thead class="table-light">
+                <tr>
+                    <th width="40">
+                        <input type="checkbox" id="selectAll" class="form-check-input">
+                    </th>
+                    <th>Analysis Details</th>
+                    <th>Project</th>
+                    <th>File</th>
+                    <th>Results Summary</th>
+                    <th>Processing Time</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for analysis in analyses %}
+                <tr>
+                    <td>
+                        <input type="checkbox" class="form-check-input analysis-checkbox" 
+                               value="{{ analysis.id }}">
+                    </td>
+                    <td>
+                        <div>
+                            <strong>
+                                <i class="fas fa-chart-bar text-success me-1"></i>
+                                {{ analysis.analysis_type.replace('_', ' ').title() }}
+                            </strong>
+                            <br>
+                            <small class="text-muted">ID: {{ analysis.id }}</small>
+                        </div>
+                    </td>
+                    <td>
+                        <div>
+                            <strong>{{ analysis.project.name if analysis.project else 'Unknown' }}</strong>
+                            {% if analysis.project and analysis.project.project_type %}
+                                <br><span class="badge bg-secondary small">{{ analysis.project.project_type.title() }}</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td>
+                        <div>
+                            <i class="fas fa-cube text-primary me-1"></i>
+                            {{ analysis.file.original_filename if analysis.file else 'Unknown' }}
+                            {% if analysis.file and analysis.file.ifc_schema %}
+                                <br><span class="badge bg-info small">{{ analysis.file.ifc_schema }}</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td>
+                        {% if analysis.results %}
+                            {% set wall_count = analysis.results.walls|length if analysis.results.walls else 0 %}
+                            <div class="small">
+                                <div><strong>{{ wall_count }}</strong> walls analyzed</div>
+                                {% if analysis.statistics %}
+                                    <div class="text-muted">
+                                        {% if analysis.statistics.total_area %}
+                                            {{ "%.1f"|format(analysis.statistics.total_area) }} m² area
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
+                        {% else %}
+                            <span class="text-muted">No results</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if analysis.processing_time %}
+                            <span class="badge bg-light text-dark">
+                                {{ "%.2f"|format(analysis.processing_time) }}s
+                            </span>
+                        {% else %}
+                            <span class="text-muted">-</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="small">
+                            {{ analysis.created_at.strftime('%m/%d/%Y') if analysis.created_at else '-' }}
+                            <br>
+                            <span class="text-muted">{{ analysis.created_at.strftime('%H:%M') if analysis.created_at else '' }}</span>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button type="button" class="btn btn-outline-primary" 
+                                    onclick="viewAnalysis({{ analysis.id }})" title="View Details">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-success" 
+                                    onclick="exportAnalysis({{ analysis.id }})" title="Export">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-info" 
+                                    onclick="compareAnalysis({{ analysis.id }})" title="Compare">
+                                <i class="fas fa-balance-scale"></i>
+                            </button>
+                            <button type="button" class="btn btn-outline-danger" 
+                                    onclick="deleteAnalysis({{ analysis.id }})" title="Delete">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Pagination would go here if needed -->
+    {% if analyses|length > 50 %}
+    <div class="card-footer">
+        <nav aria-label="Analysis pagination">
+            <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Previous</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Next</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+    {% endif %}
+    
+    {% else %}
+    <!-- No analyses found -->
+    <div class="card-body text-center text-muted py-5">
+        <i class="fas fa-chart-line fa-3x mb-3"></i>
+        <h5>No Analysis Results Found</h5>
+        {% if filters.project_id or filters.analysis_type or filters.date_from or filters.date_to %}
+            <p>No analyses match your current filter criteria.</p>
+            <button type="button" class="btn btn-primary" onclick="clearFilters()">
+                <i class="fas fa-times"></i> Clear Filters
+            </button>
+        {% else %}
+            <p>You haven't run any analyses yet.</p>
+            <a href="{{ url_for('upload_files_page') }}" class="btn btn-primary">
+                <i class="fas fa-upload"></i> Upload Files to Get Started
+            </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    // Select All functionality
+    $('#selectAll').on('change', function() {
+        $('.analysis-checkbox').prop('checked', $(this).prop('checked'));
+        updateSelectionCount();
+    });
+    
+    $('.analysis-checkbox').on('change', function() {
+        updateSelectionCount();
+        
+        // Update select all checkbox
+        var totalCheckboxes = $('.analysis-checkbox').length;
+        var checkedCheckboxes = $('.analysis-checkbox:checked').length;
+        $('#selectAll').prop('checked', totalCheckboxes === checkedCheckboxes);
+        $('#selectAll').prop('indeterminate', checkedCheckboxes > 0 && checkedCheckboxes < totalCheckboxes);
+    });
+    
+    // Auto-submit form when filters change
+    $('#project_id, #type').on('change', function() {
+        $('#filterForm').submit();
+    });
+    
+    // Date range validation
+    $('#date_from, #date_to').on('change', function() {
+        var fromDate = $('#date_from').val();
+        var toDate = $('#date_to').val();
+        
+        if (fromDate && toDate && new Date(fromDate) > new Date(toDate)) {
+            alert('From date cannot be later than to date');
+            $(this).val('');
+        }
+    });
+});
+
+function updateSelectionCount() {
+    var selectedCount = $('.analysis-checkbox:checked').length;
+    // Update export button text or enable/disable
+    if (selectedCount > 0) {
+        $('button[onclick="exportSelected()"]').html(
+            `<i class="fas fa-download"></i> Export Selected (${selectedCount})`
+        ).prop('disabled', false);
+    } else {
+        $('button[onclick="exportSelected()"]').html(
+            '<i class="fas fa-download"></i> Export Selected'
+        ).prop('disabled', true);
+    }
+}
+
+function clearFilters() {
+    window.location.href = '{{ url_for("analyses_history") }}';
+}
+
+function resetFilters() {
+    $('#filterForm')[0].reset();
+}
+
+// Analysis actions
+function viewAnalysis(analysisId) {
+    window.location.href = `/analyses/${analysisId}`;
+}
+
+function exportAnalysis(analysisId) {
+    window.location.href = `/analyses/${analysisId}/export/json`;
+}
+
+function exportSelected() {
+    var selectedIds = $('.analysis-checkbox:checked').map(function() {
+        return $(this).val();
+    }).get();
+    
+    if (selectedIds.length === 0) {
+        alert('Please select at least one analysis to export');
+        return;
+    }
+    
+    // Create form to submit selected IDs
+    var form = $('<form method="POST" action="/analyses/export/bulk">');
+    form.append('<input type="hidden" name="analysis_ids" value="' + selectedIds.join(',') + '">');
+    form.append('<input type="hidden" name="format" value="json">');
+    $('body').append(form);
+    form.submit();
+    form.remove();
+}
+
+function exportAll() {
+    var currentUrl = new URL(window.location.href);
+    currentUrl.pathname = '/analyses/export/all';
+    window.location.href = currentUrl.toString();
+}
+
+function compareAnalysis(analysisId) {
+    // For future implementation - analysis comparison
+    alert('Analysis comparison feature coming soon!');
+}
+
+function deleteAnalysis(analysisId) {
+    if (confirm('Are you sure you want to delete this analysis? This action cannot be undone.')) {
+        fetch(`/analyses/${analysisId}`, {
+            method: 'DELETE',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                location.reload();
+            } else {
+                alert('Error deleting analysis: ' + (data.error || 'Unknown error'));
+            }
+        })
+        .catch(error => {
+            alert('Error deleting analysis: ' + error.message);
+        });
+    }
+}
+
+// Keyboard shortcuts
+$(document).on('keydown', function(e) {
+    // Ctrl/Cmd + A to select all
+    if ((e.ctrlKey || e.metaKey) && e.key === 'a' && e.target.tagName !== 'INPUT') {
+        e.preventDefault();
+        $('#selectAll').prop('checked', true).trigger('change');
+    }
+    
+    // Escape to clear selection
+    if (e.key === 'Escape') {
+        $('#selectAll').prop('checked', false).trigger('change');
+    }
+});
+
+// Initialize selection count on page load
+updateSelectionCount();
+</script>
+
+<style>
+.table th {
+    border-top: none;
+    font-weight: 600;
+}
+
+.analysis-checkbox {
+    cursor: pointer;
+}
+
+.btn-group-sm .btn {
+    padding: 0.25rem 0.4rem;
+    font-size: 0.775rem;
+}
+
+.badge {
+    font-size: 0.7em;
+}
+
+@media (max-width: 768px) {
+    .btn-group {
+        flex-direction: column;
+    }
+    
+    .btn-group .btn {
+        margin-bottom: 2px;
+    }
+}
+
+/* Improve table responsiveness on mobile */
+@media (max-width: 576px) {
+    .table-responsive {
+        font-size: 0.85rem;
+    }
+    
+    .btn-group-sm .btn {
+        padding: 0.125rem 0.25rem;
+        font-size: 0.7rem;
+    }
+}
+</style>
+{% endblock %}

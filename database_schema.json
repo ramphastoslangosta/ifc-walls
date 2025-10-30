@@ -1,0 +1,614 @@
+{
+  "database": "ifc_walls.db",
+  "created_at": "2025-10-03T21:36:19.555712",
+  "tables": {
+    "users": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": true
+      },
+      {
+        "name": "username",
+        "type": "VARCHAR(80)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "email",
+        "type": "VARCHAR(120)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "password_hash",
+        "type": "VARCHAR(255)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "full_name",
+        "type": "VARCHAR(200)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "organization",
+        "type": "VARCHAR(200)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "role",
+        "type": "VARCHAR(50)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "last_login",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "is_active",
+        "type": "BOOLEAN",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "is_verified",
+        "type": "BOOLEAN",
+        "not_null": false,
+        "primary_key": false
+      }
+    ],
+    "projects": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(200)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "project_type",
+        "type": "VARCHAR(50)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "location",
+        "type": "VARCHAR(200)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "client",
+        "type": "VARCHAR(200)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(50)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "tags",
+        "type": "TEXT",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "owner_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      }
+    ],
+    "user_preferences": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": true
+      },
+      {
+        "name": "theme",
+        "type": "VARCHAR(20)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "language",
+        "type": "VARCHAR(10)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "timezone",
+        "type": "VARCHAR(50)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "default_analysis_type",
+        "type": "VARCHAR(50)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "auto_save_results",
+        "type": "BOOLEAN",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "notification_enabled",
+        "type": "BOOLEAN",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "default_export_format",
+        "type": "VARCHAR(20)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "include_metadata",
+        "type": "BOOLEAN",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "compress_exports",
+        "type": "BOOLEAN",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "dashboard_layout",
+        "type": "JSON",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "recent_items_count",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "show_statistics",
+        "type": "BOOLEAN",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "custom_settings",
+        "type": "JSON",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "updated_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      }
+    ],
+    "export_records": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": true
+      },
+      {
+        "name": "export_type",
+        "type": "VARCHAR(50)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "export_format",
+        "type": "VARCHAR(20)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "filename",
+        "type": "VARCHAR(255)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "file_path",
+        "type": "VARCHAR(500)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "file_size",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "records_count",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "include_metadata",
+        "type": "BOOLEAN",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "compression_used",
+        "type": "BOOLEAN",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "status",
+        "type": "VARCHAR(50)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "error_message",
+        "type": "TEXT",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "expires_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      }
+    ],
+    "ifc_files": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": true
+      },
+      {
+        "name": "filename",
+        "type": "VARCHAR(255)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "original_filename",
+        "type": "VARCHAR(255)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "file_path",
+        "type": "VARCHAR(500)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "file_size",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "ifc_schema",
+        "type": "VARCHAR(50)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "project_name",
+        "type": "VARCHAR(200)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "project_description",
+        "type": "TEXT",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "application",
+        "type": "VARCHAR(200)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "created_date",
+        "type": "VARCHAR(100)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "total_entities",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "file_hash",
+        "type": "VARCHAR(64)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "processing_status",
+        "type": "VARCHAR(50)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "error_message",
+        "type": "TEXT",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "uploaded_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "processed_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "project_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      }
+    ],
+    "analyses": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": true
+      },
+      {
+        "name": "analysis_type",
+        "type": "VARCHAR(50)",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "results",
+        "type": "JSON",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "statistics",
+        "type": "JSON",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "building_elements",
+        "type": "JSON",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "model_info",
+        "type": "JSON",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "wall_count",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "door_count",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "window_count",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "total_elements",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "processing_time",
+        "type": "FLOAT",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "analysis_version",
+        "type": "VARCHAR(20)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "project_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "ifc_file_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      }
+    ],
+    "analysis_comparisons": [
+      {
+        "name": "id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": true
+      },
+      {
+        "name": "name",
+        "type": "VARCHAR(200)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "description",
+        "type": "TEXT",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "comparison_results",
+        "type": "JSON",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "changes_detected",
+        "type": "INTEGER",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "similarity_score",
+        "type": "FLOAT",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "comparison_type",
+        "type": "VARCHAR(50)",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "processing_time",
+        "type": "FLOAT",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "created_at",
+        "type": "DATETIME",
+        "not_null": false,
+        "primary_key": false
+      },
+      {
+        "name": "base_analysis_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "compare_analysis_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      },
+      {
+        "name": "user_id",
+        "type": "INTEGER",
+        "not_null": true,
+        "primary_key": false
+      }
+    ]
+  }
+}

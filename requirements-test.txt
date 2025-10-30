@@ -1,0 +1,32 @@
+# Testing dependencies for IFC Walls project
+
+# Core testing frameworks
+pytest>=7.4.0
+pytest-cov>=4.1.0
+pytest-mock>=3.11.0
+pytest-flask>=1.2.0
+pytest-benchmark>=4.0.0
+
+# Web testing
+selenium>=4.11.0
+requests>=2.31.0
+
+# Performance and profiling
+memory-profiler>=0.60.0
+pytest-timeout>=2.1.0
+
+# Test data generation
+faker>=19.3.0
+factory-boy>=3.3.0
+
+# Code quality
+pytest-pylint>=0.19.0
+pytest-mypy>=0.10.3
+pytest-flake8>=1.1.1
+
+# Coverage reporting
+coverage[toml]>=7.2.0
+
+# Mock and fixtures
+responses>=0.23.0
+freezegun>=1.2.2

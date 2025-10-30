@@ -1,0 +1,86 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project specific
+*.ifc
+test_files/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads and generated files
+uploads/
+database_uploads/
+exports/
+results/
+quarantine/
+temp/
+dev_uploads/
+dev_results/
+dev_temp/
+test_uploads/
+test_results/
+test_temp/
+
+# Backups
+database_backups/
+*.bak
+
+# Logs
+*.log
+logs/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Sample files (keep structure but not large files)
+Sample-Test-Files/*.ifc

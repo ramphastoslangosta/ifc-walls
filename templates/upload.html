@@ -1,0 +1,466 @@
+{% extends "base.html" %}
+
+{% block title %}Upload Files - IFC Walls Analysis{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1><i class="fas fa-upload"></i> Upload IFC Files</h1>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5><i class="fas fa-cloud-upload-alt"></i> Select Files</h5>
+            </div>
+            <div class="card-body">
+                <form id="uploadForm" method="POST" enctype="multipart/form-data">
+                    <!-- Project Selection -->
+                    <div class="mb-3">
+                        <label for="project_id" class="form-label">Project</label>
+                        <select class="form-select" id="project_id" name="project_id" required>
+                            <option value="">Select a project</option>
+                            {% for project in projects %}
+                            <option value="{{ project.id }}" 
+                                    {{ 'selected' if project.id == selected_project_id else '' }}>
+                                {{ project.name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">
+                            Don't have a project? <a href="{{ url_for('create_project') }}">Create one here</a>
+                        </div>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="mb-4">
+                        <label for="files" class="form-label">IFC Files</label>
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-content">
+                                <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                <h5>Drag & drop files here</h5>
+                                <p class="text-muted">or click to select files</p>
+                                <input type="file" id="files" name="files" multiple accept=".ifc,.IFC" 
+                                       class="d-none">
+                                <button type="button" class="btn btn-outline-primary" 
+                                        onclick="document.getElementById('files').click()">
+                                    <i class="fas fa-folder-open"></i> Browse Files
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-text">
+                            Supported formats: IFC (.ifc). Maximum file size: 100MB per file.
+                        </div>
+                    </div>
+
+                    <!-- Selected Files List -->
+                    <div id="filesList" class="mb-3" style="display: none;">
+                        <h6>Selected Files:</h6>
+                        <div id="filesContainer"></div>
+                    </div>
+
+                    <!-- Analysis Options -->
+                    <div class="card mb-4">
+                        <div class="card-header">
+                            <h6><i class="fas fa-cogs"></i> Analysis Options</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="auto_analyze" 
+                                               name="auto_analyze" checked>
+                                        <label class="form-check-label" for="auto_analyze">
+                                            Auto-analyze after upload
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="extract_walls" 
+                                               name="extract_walls" checked>
+                                        <label class="form-check-label" for="extract_walls">
+                                            Extract wall information
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="extract_materials" 
+                                               name="extract_materials" checked>
+                                        <label class="form-check-label" for="extract_materials">
+                                            Extract material properties
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="geometric_analysis" 
+                                               name="geometric_analysis">
+                                        <label class="form-check-label" for="geometric_analysis">
+                                            Perform geometric analysis
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="quality_checks" 
+                                               name="quality_checks">
+                                        <label class="form-check-label" for="quality_checks">
+                                            Run quality checks
+                                        </label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="generate_report" 
+                                               name="generate_report">
+                                        <label class="form-check-label" for="generate_report">
+                                            Generate analysis report
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            <i class="fas fa-undo"></i> Reset
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="uploadBtn" disabled>
+                            <i class="fas fa-upload"></i> Upload Files
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <!-- Upload Tips -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h6><i class="fas fa-lightbulb"></i> Upload Tips</h6>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success"></i>
+                        Use IFC 2x3 or IFC 4 format files
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success"></i>
+                        Ensure files contain wall elements
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-check text-success"></i>
+                        Multiple files can be uploaded at once
+                    </li>
+                    <li class="mb-2">
+                        <i class="fas fa-info text-info"></i>
+                        Analysis may take a few minutes for large files
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Recent Uploads -->
+        {% if recent_uploads %}
+        <div class="card">
+            <div class="card-header">
+                <h6><i class="fas fa-history"></i> Recent Uploads</h6>
+            </div>
+            <div class="card-body">
+                {% for upload in recent_uploads %}
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>
+                        <small class="fw-bold">{{ upload.filename }}</small>
+                        <br>
+                        <small class="text-muted">
+                            {{ upload.created_at.strftime('%Y-%m-%d %H:%M') }}
+                        </small>
+                    </div>
+                    <div>
+                        {% if upload.status == 'completed' %}
+                        <span class="badge bg-success">Complete</span>
+                        {% elif upload.status == 'processing' %}
+                        <span class="badge bg-primary">Processing</span>
+                        {% elif upload.status == 'failed' %}
+                        <span class="badge bg-danger">Failed</span>
+                        {% else %}
+                        <span class="badge bg-secondary">{{ upload.status|title }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Progress Modal -->
+<div class="modal fade" id="uploadModal" tabindex="-1" data-bs-backdrop="static">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-cloud-upload-alt"></i> Uploading Files
+                </h5>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <div class="progress">
+                        <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                             id="uploadProgress" role="progressbar" style="width: 0%">
+                        </div>
+                    </div>
+                </div>
+                <div id="uploadStatus">Preparing upload...</div>
+                <div id="uploadDetails" class="mt-2 text-muted"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelUpload" disabled>
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.upload-area {
+    border: 2px dashed #ccc;
+    border-radius: 10px;
+    padding: 50px;
+    text-align: center;
+    transition: all 0.3s ease;
+    background-color: #f9f9f9;
+}
+
+.upload-area:hover {
+    border-color: #007bff;
+    background-color: #f0f8ff;
+}
+
+.upload-area.dragover {
+    border-color: #007bff;
+    background-color: #e3f2fd;
+    transform: scale(1.02);
+}
+
+.file-item {
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #f8f9fa;
+}
+
+.file-item .file-name {
+    font-weight: 500;
+}
+
+.file-item .file-size {
+    color: #6c757d;
+    font-size: 0.9em;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+let selectedFiles = [];
+
+// Drag and drop functionality
+const uploadArea = document.getElementById('uploadArea');
+const fileInput = document.getElementById('files');
+
+['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+    uploadArea.addEventListener(eventName, preventDefaults, false);
+});
+
+['dragenter', 'dragover'].forEach(eventName => {
+    uploadArea.addEventListener(eventName, highlight, false);
+});
+
+['dragleave', 'drop'].forEach(eventName => {
+    uploadArea.addEventListener(eventName, unhighlight, false);
+});
+
+uploadArea.addEventListener('drop', handleDrop, false);
+
+function preventDefaults(e) {
+    e.preventDefault();
+    e.stopPropagation();
+}
+
+function highlight(e) {
+    uploadArea.classList.add('dragover');
+}
+
+function unhighlight(e) {
+    uploadArea.classList.remove('dragover');
+}
+
+function handleDrop(e) {
+    const dt = e.dataTransfer;
+    const files = dt.files;
+    
+    handleFiles(files);
+}
+
+fileInput.addEventListener('change', function(e) {
+    handleFiles(e.target.files);
+});
+
+function handleFiles(files) {
+    selectedFiles = Array.from(files).filter(file => {
+        const ext = file.name.toLowerCase().split('.').pop();
+        return ext === 'ifc';
+    });
+    
+    displayFiles();
+    updateUploadButton();
+}
+
+function displayFiles() {
+    const filesList = document.getElementById('filesList');
+    const filesContainer = document.getElementById('filesContainer');
+    
+    if (selectedFiles.length === 0) {
+        filesList.style.display = 'none';
+        return;
+    }
+    
+    filesList.style.display = 'block';
+    filesContainer.innerHTML = '';
+    
+    selectedFiles.forEach((file, index) => {
+        const fileDiv = document.createElement('div');
+        fileDiv.className = 'file-item d-flex justify-content-between align-items-center';
+        fileDiv.innerHTML = `
+            <div>
+                <div class="file-name">${file.name}</div>
+                <div class="file-size">${formatFileSize(file.size)}</div>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-danger" 
+                    onclick="removeFile(${index})">
+                <i class="fas fa-times"></i>
+            </button>
+        `;
+        filesContainer.appendChild(fileDiv);
+    });
+}
+
+function removeFile(index) {
+    selectedFiles.splice(index, 1);
+    displayFiles();
+    updateUploadButton();
+}
+
+function updateUploadButton() {
+    const uploadBtn = document.getElementById('uploadBtn');
+    const projectSelect = document.getElementById('project_id');
+    
+    uploadBtn.disabled = selectedFiles.length === 0 || !projectSelect.value;
+}
+
+function formatFileSize(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+function resetForm() {
+    selectedFiles = [];
+    document.getElementById('uploadForm').reset();
+    displayFiles();
+    updateUploadButton();
+}
+
+// Project selection change handler
+document.getElementById('project_id').addEventListener('change', updateUploadButton);
+
+// Form submission with progress
+document.getElementById('uploadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    if (selectedFiles.length === 0) {
+        alert('Please select files to upload.');
+        return;
+    }
+    
+    const formData = new FormData();
+    formData.append('project_id', document.getElementById('project_id').value);
+    
+    // Add analysis options
+    const checkboxes = ['auto_analyze', 'extract_walls', 'extract_materials', 
+                       'geometric_analysis', 'quality_checks', 'generate_report'];
+    checkboxes.forEach(id => {
+        if (document.getElementById(id).checked) {
+            formData.append(id, 'true');
+        }
+    });
+    
+    // Add files
+    selectedFiles.forEach(file => {
+        formData.append('files', file);
+    });
+    
+    // Show progress modal
+    const modal = new bootstrap.Modal(document.getElementById('uploadModal'));
+    modal.show();
+    
+    // Upload with progress tracking
+    const xhr = new XMLHttpRequest();
+    
+    xhr.upload.addEventListener('progress', function(e) {
+        if (e.lengthComputable) {
+            const percentComplete = (e.loaded / e.total) * 100;
+            document.getElementById('uploadProgress').style.width = percentComplete + '%';
+            document.getElementById('uploadStatus').textContent = 
+                `Uploading... ${Math.round(percentComplete)}%`;
+        }
+    });
+    
+    xhr.addEventListener('load', function() {
+        if (xhr.status === 200) {
+            const response = JSON.parse(xhr.responseText);
+            if (response.success) {
+                document.getElementById('uploadStatus').innerHTML = 
+                    '<i class="fas fa-check text-success"></i> Upload completed successfully!';
+                document.getElementById('uploadDetails').textContent = 
+                    `Uploaded ${selectedFiles.length} file(s). Redirecting...`;
+                
+                setTimeout(() => {
+                    modal.hide();
+                    window.location.href = response.redirect || '/dashboard';
+                }, 2000);
+            } else {
+                document.getElementById('uploadStatus').innerHTML = 
+                    '<i class="fas fa-exclamation-triangle text-danger"></i> Upload failed';
+                document.getElementById('uploadDetails').textContent = 
+                    response.message || 'Unknown error occurred';
+            }
+        } else {
+            document.getElementById('uploadStatus').innerHTML = 
+                '<i class="fas fa-exclamation-triangle text-danger"></i> Upload failed';
+            document.getElementById('uploadDetails').textContent = 
+                'Server error occurred';
+        }
+    });
+    
+    xhr.addEventListener('error', function() {
+        document.getElementById('uploadStatus').innerHTML = 
+            '<i class="fas fa-exclamation-triangle text-danger"></i> Upload failed';
+        document.getElementById('uploadDetails').textContent = 
+            'Network error occurred';
+    });
+    
+    xhr.open('POST', '{{ url_for("upload_files_page") }}');
+    xhr.send(formData);
+});
+</script>
+{% endblock %}

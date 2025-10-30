@@ -1,0 +1,44 @@
+# Production requirements for IFC Walls application
+
+# Base requirements
+-r requirements.txt
+
+# WSGI Servers
+gunicorn>=21.2.0
+uWSGI>=2.0.21
+
+# Production Flask extensions
+Flask-Limiter>=3.5.0
+Flask-Talisman>=1.1.0
+Flask-Compress>=1.13
+
+# Security and validation
+python-magic>=0.4.27
+pyclamd>=0.5.0  # ClamAV integration (optional)
+python-dotenv>=1.0.0
+cryptography>=41.0.0
+
+# Monitoring and logging  
+prometheus-flask-exporter>=0.23.0
+structlog>=23.1.0
+sentry-sdk[flask]>=1.32.0
+
+# File handling and cleanup
+schedule>=1.2.0
+watchdog>=3.0.0
+
+# Performance and caching
+redis>=4.6.0
+Flask-Caching>=2.1.0
+
+# Database (for rate limiting and session storage)
+Flask-SQLAlchemy>=3.0.5
+psycopg2-binary>=2.9.7  # PostgreSQL adapter
+
+# Environment and configuration
+marshmallow>=3.20.0
+environs>=9.5.0
+
+# Security headers and CSRF protection  
+Flask-WTF>=1.1.1
+Flask-SeaSurf>=1.1.1
